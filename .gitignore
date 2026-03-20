@@ -1,0 +1,62 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Data files (raw downloads — too large for git)
+*.csv
+*.xlsx
+*.parquet
+*.h5
+*.pkl
+*.pickle
+
+# Generated outputs (regenerate by running notebook)
+*.zip
+figures/*.png
+figures/*.pdf
+results/*.csv
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.lot
+*.lof
+*.pdf
+
+# Keep these PDFs (paper figures uploaded to Overleaf)
+!figures/keep/.gitkeep
+
+# OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Environment
+.env
+.env.local

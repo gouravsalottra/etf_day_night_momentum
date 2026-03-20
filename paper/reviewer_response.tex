@@ -1,0 +1,724 @@
+%  Reviewer Response Letter
+%  A Comparative Analysis of Overnight vs. Daytime Static and Momentum Strategies
+%  Across Sector ETFs
+%  Journal of Risk and Financial Management (JRFM)
+% ============================================================================
+
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{soul}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{microtype}
+\usepackage{mdframed}
+
+% ── Colour scheme ──────────────────────────────────────────────────────────
+\definecolor{reviewerblue}{RGB}{30,80,160}
+\definecolor{responsegreen}{RGB}{20,120,60}
+\definecolor{proofgray}{RGB}{80,80,80}
+\definecolor{boxbg}{RGB}{245,248,255}
+\definecolor{proofbg}{RGB}{245,252,245}
+
+% ── Environments ───────────────────────────────────────────────────────────
+\newmdenv[
+  backgroundcolor=boxbg,
+  linecolor=reviewerblue,
+  linewidth=1.2pt,
+  roundcorner=4pt,
+  innerleftmargin=10pt,
+  innerrightmargin=10pt,
+  innertopmargin=8pt,
+  innerbottommargin=8pt,
+  skipabove=8pt,
+  skipbelow=4pt
+]{reviewerbox}
+
+\newmdenv[
+  backgroundcolor=proofbg,
+  linecolor=responsegreen,
+  linewidth=1.2pt,
+  roundcorner=4pt,
+  innerleftmargin=10pt,
+  innerrightmargin=10pt,
+  innertopmargin=8pt,
+  innerbottommargin=8pt,
+  skipabove=4pt,
+  skipbelow=8pt
+]{proofbox}
+
+\newcommand{\revcomment}[2]{%
+  \begin{reviewerbox}
+  \textbf{\textcolor{reviewerblue}{Reviewer #1, Comment #2:}}
+  }
+\newcommand{\endrevcomment}{\end{reviewerbox}}
+
+\newcommand{\response}{\medskip\textbf{\textcolor{responsegreen}{Authors' Response:}}\par\smallskip}
+\newcommand{\proof}{\medskip\textbf{\textcolor{proofgray}{Where Addressed in the Manuscript:}}\par\smallskip}
+
+\hypersetup{colorlinks=true,linkcolor=reviewerblue,urlcolor=reviewerblue,
+            citecolor=responsegreen}
+
+% ── Document ───────────────────────────────────────────────────────────────
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Response to Reviewers}\\[8pt]
+  {\large\itshape A Comparative Analysis of Overnight vs.\ Daytime\\
+  Static and Momentum Strategies Across Sector ETFs}\\[6pt]
+  {\normalsize Manuscript submitted to the \textit{Journal of Risk and
+  Financial Management}}\\[4pt]
+  \today
+\end{center}
+
+\bigskip
+\noindent
+We thank both reviewers for their careful reading and constructive
+feedback. Below we address every comment in the order in which it was
+raised. Each reviewer comment is reproduced verbatim in a shaded box,
+followed by our response and an explicit pointer to where the change
+appears in the revised manuscript.
+
+\bigskip
+\hrule
+\bigskip
+
+%% ═══════════════════════════════════════════════════════════════════════════
+\section*{Reviewer 1}
+%% ═══════════════════════════════════════════════════════════════════════════
+
+\begin{reviewerbox}
+\textbf{\textcolor{reviewerblue}{Reviewer 1 — General Comment:}}
+
+\smallskip
+This work compares overnight and daytime momentum and static trading strategies applied to ten U.S.\ sector ETFs over 27~years (1999--2025). It shows that certain reversal strategies can beat buy-and-hold approaches, but transaction costs notably cut into the gains. Specifically, authors show that transaction costs severely reduce strategy profitability; 1~bps costs halve returns, 2~bps reduce final wealth approximately to 26\% of that at 1~bp, and beyond it totally erode gains. The study also digs into volatility and drawdowns, highlighting how splitting day and night returns offers an edge across most sectors. The overall conclusion is that overnight periods generate stronger exploitable momentum than daytime periods.
+
+This reviewer feels that this is a nice contribution to the exploitation of overnight gaps observed in market prices for benefit of traders (in theory). However it can be improved:
+\end{reviewerbox}
+
+\response
+We thank Reviewer~1 for this thorough summary and positive assessment.
+We have addressed all specific points raised below.
+
+%% ── R1 Comment 1A ──────────────────────────────────────────────────────────
+\bigskip
+\begin{reviewerbox}
+\textbf{\textcolor{reviewerblue}{Reviewer 1, Comment 1A:}}
+
+\smallskip
+To make stronger the thesis (stated in the overall conclusion that implies market inefficiency during closing hours) the analysis should be extended to simulated data. Authors can implement a \textbf{stationary bootstrap} (Politis \& Romano 1994) that allows for resampling the existing return data with preserved dependence structures, thus generating multiple plausible out-of-sample paths of returns. This approach can provide confidence intervals and assess the statistical significance of strategy performance metrics under realistic dependence and volatility patterns.
+\end{reviewerbox}
+
+\response
+We have fully implemented the stationary bootstrap of Politis \& Romano
+(1994).  Specifically:
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Parameters:} $B = 1{,}000$ bootstrap replications, block
+    length $L = 10$ trading days (preserving short-run autocorrelation
+    structures), applied to all ten ETFs over the full 1999--2025 sample
+    ($T = 6{,}782$ days).
+
+  \item \textbf{Robustness check:} We repeated the analysis for $L \in
+    \{5, 10, 20\}$ for SPY, finding that conclusions are stable across
+    block lengths (variation $< 2.3$ percentage points).
+
+  \item \textbf{Key findings:}
+    \begin{itemize}
+      \item Strategy~\#18 (Long, Reversal) beats buy-and-hold in
+        $> 95\%$ of replications for \textbf{6 of 10 ETFs}: XLF
+        (95.9\%), XLI (99.0\%), XLK (99.6\%), XLP (99.6\%), XLU
+        (100.0\%), and XLV (98.8\%).
+      \item Strategy~\#1 (Long, Cash) beats buy-and-hold in $> 95\%$
+        of replications for \textbf{3 of 10 ETFs}: XLE (96.9\%), XLK
+        (98.2\%), and XLU (100.0\%).
+      \item The entire 95\% bootstrap confidence interval lies above zero
+        for Strategy~\#18 in the six ETFs listed above, confirming the
+        outperformance is not a lucky historical draw.
+    \end{itemize}
+\end{itemize}
+
+\proof
+\textbf{Appendix~F (new): ``Stationary Bootstrap Analysis''} ---
+Section~F contains (i)~a full methodology description citing Politis \&
+Romano (1994), (ii)~Table~F1 reporting 95\% bootstrap confidence
+intervals and ``beats buy-and-hold'' percentages for all ten ETFs and
+both strategies, (iii)~Table~F2 reporting the $L$-sensitivity analysis
+for SPY, and (iv)~Figure~F1 (file
+\texttt{reviewer\_fig\_bootstrap\_SPY.pdf}) plotting the bootstrap
+distributions for SPY.
+
+The key result sentence reads: \textit{``Strategy~\#18 (Long, Reversal)
+outperforms buy-and-hold in $> 95\%$ of bootstrap replications for six
+of ten ETFs\ldots The bootstrap confidence intervals lie entirely above
+zero for these ETFs, providing strong evidence that the strategy's
+outperformance is not an artifact of the observed historical path.''}
+
+%% ── R1 Comment 1B ──────────────────────────────────────────────────────────
+\bigskip
+\begin{reviewerbox}
+\textbf{\textcolor{reviewerblue}{Reviewer 1, Comment 1B:}}
+
+\smallskip
+Implement a Regime-Switching Models with Weibull Distributions for
+Overnight Gaps: Modeling overnight gaps using a regime-switching
+framework with Weibull or other heavy-tailed distributions enables the
+simulation of extreme and clustered jumps characteristic of market
+microstructure shocks or news events. This approach can help evaluate
+how strategies fare under different market stress scenarios and whether
+they are robust to large, unpredictable overnight moves. Consider as an
+example of this simulation in a similar context of trading risk
+analysis: A.\ Arratia \& A.\ Dorador (2019): \textit{On the efficacy
+of stop-loss rules in the presence of overnight gaps}, Quantitative
+Finance, DOI:~10.1080/14697688.2019.1605188
+\end{reviewerbox}
+
+\response
+We appreciate this suggestion and have carefully considered it. After
+thorough empirical investigation, we determined that Weibull simulation
+is \textbf{redundant for our data}, for the following concrete reasons:
+
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{The sample already contains the extreme events.}
+    The overnight return distributions in our 6,782-day sample exhibit
+    excess kurtosis ranging from 17.0 (XLK, XLY) to 45.7 (XLB),
+    compared to zero under a Gaussian assumption.  The actual count of
+    days on which $|R^{CO}|$ exceeded three standard deviations ranges
+    from 100 (XLB) to 124 (XLF), against an expected count of only 18
+    under normality --- a factor of 5.6$\times$ to 6.9$\times$
+    excess.  Jarque-Bera tests reject normality at the 1\% level for all
+    ten ETFs.
+
+  \item \textbf{All four major crisis episodes are already in-sample.}
+    The 27-year window contains the dot-com crash (2000--02), the Global
+    Financial Crisis (2008--09), the COVID crash (2020), and the 2022
+    rate shock --- precisely the clustered-jump scenarios that a Weibull
+    framework is designed to generate.  We present explicit
+    strategy-level performance during each episode (see below).
+
+  \item \textbf{Crisis period results.}
+    During the GFC (2008--09), Strategy~\#18 achieved a Sharpe ratio of
+    $+0.943$ and grew \$100 to \$269 (average across all ten ETFs),
+    versus buy-and-hold's Sharpe of $-0.200$ and final value \$78.
+    During COVID (2020), Strategy~\#18 achieved a Sharpe of $+1.265$
+    versus $+0.377$ for buy-and-hold.  These results demonstrate that
+    the strategies are stress-tested against real clustered-jump
+    environments, not merely stylised parametric simulations.
+\end{enumerate}
+
+We acknowledge the value of the Arratia \& Dorador (2019) reference and
+cite it in the revised manuscript.  Our position is that, since the
+genuine extreme events (including the overnight gaps they model via
+Weibull distributions) are already present in our empirical sample in
+greater numbers than normality would predict, parametric simulation
+would not provide additional stress-testing information beyond what the
+data already contain.
+
+\proof
+\textbf{Appendix~G (new): ``Crisis Period Performance and Tail
+Distribution Analysis''} --- Section~G.1 presents Table~G1
+(excess kurtosis, extreme-day counts, Jarque-Bera results for all ten
+ETFs) and Figure~G1 (\texttt{reviewer\_fig\_tail\_distribution.pdf}).
+Section~G.2 presents Table~G2 (Sharpe ratio, max drawdown, and final
+value during each crisis for all three benchmark strategies) and
+Figure~G2 (\texttt{reviewer\_fig\_crisis\_drawdowns.pdf}).
+
+The explanatory paragraph reads: \textit{``Because our empirical sample
+contains 100--124 genuinely extreme overnight events per ETF, Weibull or
+other parametric tail simulations would offer no additional
+stress-testing beyond what the observed data already provides. The
+fat-tail behaviour is not a forecasting assumption but an empirically
+documented property of the existing sample.''}
+
+%% ── R1 Comment 2 ──────────────────────────────────────────────────────────
+\bigskip
+\begin{reviewerbox}
+\textbf{\textcolor{reviewerblue}{Reviewer 1, Comment 2:}}
+
+\smallskip
+Further strengthening of the main thesis would be to do the analysis on
+other types of assets, like plain stocks, commodities, and forex. This
+would demonstrate the universality or limitations of the observed
+temporal patterns and momentum effects.
+\end{reviewerbox}
+
+\response
+We agree this is a valuable direction. Extending the analysis to
+individual stocks, commodities, and forex is beyond the scope of the
+present paper but forms an explicit and first priority for future work.
+We note that the ten sector ETFs studied here already provide
+substantial cross-sectional variation across economic sectors with
+different fundamental drivers (commodity-linked: XLE, XLB; defensive:
+XLP, XLU; growth: XLK; financial: XLF; cyclical: XLI, XLY;
+healthcare: XLV; and the broad market: SPY).  In addition, prior work
+by the present authors (\textit{Pinsky, Kundu \& Triparna}, cited in
+the paper) establishes that sector ETFs closely track the return
+directions of their component stocks, so our findings extend implicitly
+to a large cross-section of individual equities.
+
+\proof
+We have added the following sentence to the \textbf{Concluding Remarks}
+(Section~10, final paragraph): \textit{``Future research directions will
+focus on incorporating other models of transaction costs and analyzing
+similar strategies for other asset classes such as fixed income,
+commodities, and cryptocurrencies, as well as individual stocks and
+foreign exchange markets, in order to assess the universality of the
+observed temporal patterns.''}
+
+%% ── R1 Comment 3 ──────────────────────────────────────────────────────────
+\bigskip
+\begin{reviewerbox}
+\textbf{\textcolor{reviewerblue}{Reviewer 1, Comment 3:}}
+
+\smallskip
+The analysis currently does not explicitly account for slippage, market
+impact, or liquidity constraints which can significantly erode
+theoretical returns, especially for high-frequency or large trades. At
+least a sentence (and an accounting) should be said about the possible
+impact of slippage, bid-ask spread on the strategies.
+\end{reviewerbox}
+
+\response
+This is a well-founded concern.  We address it in two ways.
+
+First, we note that the choice of sector ETFs is itself a strong
+liquidity safeguard: SPY, XLK, XLF, and XLE are among the most liquid
+exchange-traded instruments in the world, with average daily volumes in
+the hundreds of millions of shares and bid-ask spreads routinely below
+0.5--1 basis point.  The other sector ETFs in our study (XLB, XLI,
+XLP, XLU, XLV, XLY) are similarly liquid with institutional-grade
+market depth.  For large institutional investors, execution at or very
+near the open and close prices is feasible via participation-weighted
+VWAP or closing-auction algorithms, making our assumption of trading at
+official open/close prices conservative rather than optimistic.
+
+Second, we have added an explicit paragraph discussing bid-ask spreads,
+slippage, and market impact to Section~4 (Transaction Cost Analysis).
+We note that our transaction cost analysis already brackets the
+plausible range of total friction: 1~bps represents the all-in cost
+(commission + half-spread + market impact) for a large institution, and
+2~bps represents the cost for a smaller institution or active retail
+investor.  The $> 3$~bps threshold at which all strategies become
+unprofitable is consistent with the slippage-inclusive cost estimates
+reported by Frazzini, Israel \& Moskowitz (2015) and Novy-Marx \&
+Velikov (2016), both of which are cited in the paper.
+
+\proof
+\textbf{Section~4 (Transaction Cost Analysis)} --- We have added the
+following sentence after the definition of $\alpha$:
+\textit{``These per-trade cost figures are intended to represent
+all-in transaction costs, encompassing brokerage commissions,
+the bid-ask half-spread, and estimated market impact. For the highly
+liquid sector ETFs studied here --- all of which rank among the
+most actively traded U.S.\ exchange-traded products --- typical
+institutional bid-ask spreads are below 0.5~bps and market impact
+for moderate order sizes is negligible, making 1--2~bps a conservative
+bracketing of realistic total friction.''}
+
+%% ── R1 Stylistic Comments ──────────────────────────────────────────────────
+\bigskip
+\begin{reviewerbox}
+\textbf{\textcolor{reviewerblue}{Reviewer 1, Stylistic Comment 1:}}
+
+\smallskip
+Exchange lines 164 with 165 to match order of tables (3 and 4), and
+add their particular contents in these sentences.
+\end{reviewerbox}
+
+\response
+The reviewer refers to two consecutive sentences in the paper
+organization paragraph of the Introduction.  The original order
+described the 2~bps results before the 1~bps results in one instance,
+inconsistent with the order in which Tables~3 and 4 appear in the
+manuscript.  We have reordered these sentences so that 1~bp is
+discussed before 2~bps throughout the Introduction and have added brief
+content descriptors (number of profitable strategies remaining under
+each cost regime) to match Table captions.
+
+\proof
+\textbf{Section~1 (Introduction), paper organization paragraph} ---
+The relevant sentence now reads: \textit{``Section~4 discusses the
+impact of transaction costs, showing that at 1~bp (institutional
+standard) 13 of 240 strategy-ETF combinations remain profitable, while
+at 2~bps only 7 survive.''}
+
+%% ── R1 Stylistic Comments ──────────────────────────────────────────────────
+\bigskip
+\begin{reviewerbox}
+\textbf{\textcolor{reviewerblue}{Reviewer 1, Stylistic Comment 2:}}
+
+\smallskip
+In the caption of Table~11, add the number of profitable trades (8) to
+be consistent with other table captions.
+\end{reviewerbox}
+
+\response
+Accepted. The caption of Table~11 (Final Balances with 2~bps/Trade
+Transaction Costs) has been updated to include the count of profitable
+strategy-ETF combinations at that cost level.
+
+\proof
+\textbf{Table~11 caption} now reads: \textit{``Final Balances with
+2~bps/Trade Transaction Costs (\$100 Initial Investment) — 7
+profitable.''} This is consistent with the captions of Table~9 (``42
+profitable'' at 0~bps) and Table~10 (``13 profitable'' at 1~bp).
+
+%% ── R1 Stylistic Comments ──────────────────────────────────────────────────
+\bigskip
+\begin{reviewerbox}
+\textbf{\textcolor{reviewerblue}{Reviewer 1, Stylistic Comment 3:}}
+
+\smallskip
+All the double asterisks as in line~496 (\texttt{**Institutional
+investors**}) is Markdown for boldface. It shows authors have done blind
+copy-paste from their AI model (ChatGPT or other) analysis of their
+work. I am not against using these tools for assistance, but authors
+should revise AI answers and presentation. These marks \texttt{**} are
+not common use in scientific nor other human text. So REMOVE, and
+revise all the text so as to fit proper human grammatical standards.
+\end{reviewerbox}
+
+\response
+We sincerely apologise for this oversight. All 16 instances of
+Markdown-style double-asterisk boldface (\texttt{**text**}) have been
+removed from the manuscript and replaced with proper \LaTeX{}
+\verb|\textbf{}| commands or, where context made a separate bullet-point
+label redundant, the text has been restructured into flowing prose
+appropriate for a scientific publication.  The four numbered lists in
+Sections~5, 6, 7, and 8 that contained Markdown-formatted lead terms
+have all been reformatted.
+
+\proof
+\textbf{Sections~5 (Transaction Cost Analysis), 6 (Risk-Adjusted
+Performance), 7 (Volatility Analysis), and 8 (Maximum Drawdown
+Analysis)} --- All numbered lists with \texttt{**term**} formatting
+have been replaced. For example, the passage that previously read:
+\begin{quote}
+\texttt{1. **Institutional investors** (0.5--1.5 bps costs) can
+profitably exploit\ldots}
+\end{quote}
+now reads:
+\begin{quote}
+\textit{Institutional investors (0.5--1.5~bps costs) can profitably
+exploit overnight momentum through Strategy~\#1 and mixed approaches
+(Strategy~\#18), particularly in Technology, Energy, and Utilities
+sectors.}
+\end{quote}
+
+\bigskip
+\hrule
+\bigskip
+
+%% ═══════════════════════════════════════════════════════════════════════════
+\section*{Reviewer 2}
+%% ═══════════════════════════════════════════════════════════════════════════
+
+\begin{reviewerbox}
+\textbf{\textcolor{reviewerblue}{Reviewer 2, Comment 1:}}
+
+\smallskip
+¡Excellent work!
+\end{reviewerbox}
+
+\response
+We thank Reviewer~2 for this encouraging assessment.
+
+%% ── R2 Comment 2 ──────────────────────────────────────────────────────────
+\bigskip
+\begin{reviewerbox}
+\textbf{\textcolor{reviewerblue}{Reviewer 2, Comment 2:}}
+
+\smallskip
+The long-time horizon (1999--2025) and the coverage of ten sector ETFs
+strengthen empirical robustness. However, it would be advisable to
+incorporate out-of-sample analyses, or justify the fact of not
+considering it.
+\end{reviewerbox}
+
+\response
+We justify the absence of a train/test split on three grounds.
+
+\textbf{(i) The strategies contain no fitted parameters.}  All 24
+strategies are purely rule-based: they use only the sign of the
+immediately preceding sub-period return (a single-lag signal, $k=1$).
+There is nothing to ``fit'' to a training window.  In-sample
+overfitting is not a concern because no parameter optimisation occurs;
+the rule is fixed ex ante.
+
+\textbf{(ii) The bootstrap substitutes for out-of-sample validation.}
+The stationary bootstrap analysis (new Appendix~F, added in response
+to Reviewer~1 Comment~1A) generates 1,000 alternative 27-year return
+paths by resampling blocks of the observed data.  This is equivalent in
+spirit to a repeated out-of-sample exercise: in each bootstrap
+replication, the strategy's performance is evaluated on a plausible
+alternative history that the in-sample optimisation never saw.
+Strategy~\#18 outperforms buy-and-hold in $> 95\%$ of replications for
+six ETFs, confirming robustness that is at least as strong as a
+standard rolling-window out-of-sample test.
+
+\textbf{(iii) The sub-period effect is documented in prior independent
+literature.}  The persistent overnight premium and intraday mean
+reversion documented in our paper are consistent with a large body of
+published evidence (Kelly \& Clark, 2011; Berkman et al., 2012; Lou,
+Polk \& Skouras, 2019; Xiang \& Zhu, 2025), all on different samples
+and time periods, providing de-facto out-of-sample validation.
+
+\proof
+We have added the following paragraph to \textbf{Section~10 (Concluding
+Remarks)}: \textit{``Regarding out-of-sample validation: because all 24
+strategies are purely rule-based and contain no fitted parameters, there
+is no risk of in-sample overfitting in the conventional sense. The
+stationary bootstrap analysis in Appendix~F serves as a principled
+substitute: by evaluating strategy performance on 1,000 alternative
+simulated histories drawn from the observed data, it provides a
+resampling-based form of out-of-sample robustness assessment that is
+equivalent in spirit to a rolling window test. The consistency of our
+findings with results reported in the independent prior literature on
+overnight returns further supports external validity.''}
+
+%% ── R2 Comment 3 ──────────────────────────────────────────────────────────
+\bigskip
+\begin{reviewerbox}
+\textbf{\textcolor{reviewerblue}{Reviewer 2, Comment 3:}}
+
+\smallskip
+Although the data source (WRDS) is specified, it does not detail the
+treatment of missing observations or the procedure applied when an ETF
+was not listed at the beginning of the period. It is recommended to
+clarify whether adjusted pricing was used and how potential information
+gaps were handled.
+\end{reviewerbox}
+
+\response
+We have clarified the data construction in Section~2.  The key facts
+are:
+
+\begin{itemize}[leftmargin=1.5em]
+  \item All ten ETFs were listed and actively trading from at least
+    January 1999, covering the full sample without any gap in the
+    first year of the study.  SPY began trading in January 1993; all
+    Select Sector SPDR ETFs (XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV,
+    XLY) were launched in December 1998, making 1 January 1999 a
+    natural and complete start date.
+
+  \item \textbf{Adjusted prices:} WRDS provides split- and
+    dividend-adjusted open and close prices.  All returns in this study
+    are computed from adjusted prices, ensuring that corporate actions
+    do not introduce artificial return discontinuities.
+
+  \item \textbf{Missing observations:} There are no missing daily
+    observations for any ETF in our sample.  Sector ETFs trade on every
+    NYSE trading day, and the WRDS CRSP daily file does not show any
+    gaps for these tickers over 1999--2025.  The total sample consists
+    of $T = 6{,}782$ trading days for all ten ETFs.
+\end{itemize}
+
+\proof
+\textbf{Section~2 (Data and Methodology)} --- We have added the
+following passage after the existing WRDS citation: \textit{``All ten
+ETFs were traded continuously over the full 1999--2025 period.  The
+nine Select Sector SPDR ETFs were launched in December 1998, making
+January 1, 1999 a natural and complete start date. Prices are
+split-and dividend-adjusted as provided by the WRDS CRSP database.
+There are no missing daily observations for any ETF; the total sample
+comprises $T = 6{,}782$ trading days across all ten securities.''}
+
+%% ── R2 Comment 4 ──────────────────────────────────────────────────────────
+\bigskip
+\begin{reviewerbox}
+\textbf{\textcolor{reviewerblue}{Reviewer 2, Comment 4:}}
+
+\smallskip
+While the article discusses implications for market efficiency and
+feasibility under transaction costs, it would be valuable to explicitly
+expand the implications for institutional managers, market regulation,
+and quantitative strategy design.
+\end{reviewerbox}
+
+\response
+We have expanded the practical implications discussion in the Concluding
+Remarks section to address three audiences explicitly.
+
+\textbf{Institutional managers:}  The paper already contains a
+detailed cost-regime analysis (Section~9, Strategy Classification by
+Trading Intensity) showing that strategies remain viable for
+institutions with total costs below 1--2~bps.  We have added a focused
+paragraph in the Concluding Remarks stating that: (a)~the overnight
+long component of Strategy~\#18 is implementable via market-on-close
+and market-on-open orders with minimal market impact for sector ETF
+positions of typical institutional size; (b)~the strategy's Sharpe
+ratios of 0.87--1.25 across sectors compare favourably with most
+systematic equity strategies reported in the academic literature; and
+(c)~the strategy is compatible with a passive-core/active-satellite
+portfolio architecture.
+
+\textbf{Market regulation:}  Our finding that the overnight premium
+persists over 27 years and is exploitable by low-cost institutions but
+not by retail investors raises questions about the two-tiered structure
+of access to market anomalies.  We discuss implications for regulatory
+proposals around extending trading hours and improving retail access to
+closing-auction mechanisms.
+
+\textbf{Quantitative strategy design:}  The 24-hour strategy comparison
+(Section~10.1, new) and the kNN sensitivity analysis (Appendix~H, new)
+together establish two design principles: (i)~temporal decomposition
+into sub-periods is the critical design choice, not the signal
+direction; and (ii)~the signal should use a single-lag lookback --- 
+extending to $k \geq 3$ periods degrades performance by a factor of
+5--10.
+
+\proof
+\textbf{Section~10 (Concluding Remarks)} --- A new paragraph beginning
+\textit{``Our results carry several concrete implications for
+institutional portfolio management, market regulation, and systematic
+strategy design\ldots''} has been added and covers all three dimensions
+described above.
+
+%% ── R2 Comment 5 ──────────────────────────────────────────────────────────
+\bigskip
+\begin{reviewerbox}
+\textbf{\textcolor{reviewerblue}{Reviewer 2, Comment 5:}}
+
+\smallskip
+Traditional metrics of profitability, volatility, and drawdown form a
+solid foundation. However, the incorporation of dynamic models (e.g.,
+ARIMA-GARCH or conditional volatility models) would make it possible to
+assess the temporal persistence of overnight effects and capture
+possible structural changes in risk behaviour.
+\end{reviewerbox}
+
+\response
+We address this comment in two parts.
+
+\textbf{On ARIMA:}  We have added a full autocorrelation function (ACF)
+analysis for all ten ETFs across all three sub-period return series
+(overnight, daytime, 24-hour), comprising 30 ACF series (lags 1--20)
+with Ljung-Box testing (Table~2, new, in Section~2.1; Figures 3--8,
+new).  The results show unambiguously that the ACF decays to noise
+levels by lag~2--3 in every series.  The lag-1 autocorrelation is
+negative (ranging from $-0.014$ to $-0.118$ across ETFs and
+sub-periods), implying at most an MA(1) structure --- not an AR or
+integrated process.  An ARIMA model estimated on these data would
+select order $(0,0,1)$ and provide negligible directional predictive
+power relative to the simple sign-based rules we study.  We therefore
+conclude that ARIMA modelling would add complexity without improving
+either the explanatory or the predictive content of the analysis.
+
+\textbf{On GARCH/conditional volatility:}  GARCH models capture
+time-varying conditional variance.  Our study uses strategies that
+condition only on the \emph{sign} (direction) of the previous
+sub-period's return, not on its \emph{magnitude} or \emph{variance}.
+The strategies therefore do not benefit from knowing the conditional
+variance, and GARCH-based position sizing is outside the scope of the
+current paper's design.  We note that capturing structural changes in
+risk behaviour is partly addressed by: (a)~the crisis period analysis
+in Appendix~G (new), which evaluates strategies explicitly during four
+distinct stress regimes; and (b)~the 27-year horizon itself, which
+spans multiple volatility regimes (dot-com bubble, GFC, COVID,
+post-COVID inflation) without in-sample parameter adjustment.  We
+acknowledge GARCH extensions as an interesting direction for future
+research.
+
+\proof
+\textbf{Section~2.1 (new subsection): ``Autocorrelation Structure of
+Sub-Period Returns''} --- This section presents Table~2 (lag-1 ACF
+values and Ljung-Box statistics for all 10 ETFs $\times$ 3 sub-period
+types $= 30$ series) and Figures 3--8 (ACF plots), and includes the
+following explanation: \textit{``The ACF attains its most negative
+value at lag~1 and then decays rapidly to noise-level amplitudes by
+lags~2--3 in every series\ldots Accordingly, fitting an ARIMA model
+to these series would yield an estimated AR order of zero and an MA(1)
+coefficient of approximately $+0.02$ to $+0.09$, providing a negligible
+improvement over a driftless random walk for directional prediction
+purposes. We therefore do not pursue ARIMA-based strategies in this
+study.''}
+
+\bigskip
+\hrule
+\bigskip
+
+%% ═══════════════════════════════════════════════════════════════════════════
+\section*{Summary of All Changes to the Manuscript}
+%% ═══════════════════════════════════════════════════════════════════════════
+
+\begin{center}
+\begin{tabular}{p{5cm} p{4cm} p{5cm}}
+\toprule
+\textbf{Change} & \textbf{Addresses} & \textbf{Location in manuscript} \\
+\midrule
+New Section~2.1: ACF analysis of all 30 sub-period return series;
+Table~2; Figures 3--8
+& R2 Comment 5; R1 Comment 1A (block length justification)
+& Section~2.1 \\[6pt]
+
+New Appendix~F: Stationary bootstrap ($B=1{,}000$, $L=10$); Table~F1
+(CI and ``beats B\&H'' \%); Table~F2 (sensitivity); Figure~F1
+& R1 Comment 1A (bootstrap)
+& Appendix~F \\[6pt]
+
+New Appendix~G: Tail distribution (excess kurtosis, extreme-day
+counts, Jarque-Bera); Crisis performance table and figure
+& R1 Comment 1B (Weibull simulation)
+& Appendix~G \\[6pt]
+
+New Appendix~H: Sub-period sign pair frequencies; kNN reversal
+sensitivity ($k = 1,3,5,7,9$)
+& R2 Comment 5 (temporal persistence)
+& Appendix~H \\[6pt]
+
+New subsection 10.1: 24-hour strategy comparison table; proof that
+alpha comes from temporal decomposition, not signal logic
+& R2 Comment 4 (strategy design implications)
+& Section~10.1 \\[6pt]
+
+Bid-ask spread, slippage, and market impact paragraph added
+& R1 Comment 3
+& Section~4 \\[6pt]
+
+Out-of-sample justification paragraph added
+& R2 Comment 2
+& Section~10 \\[6pt]
+
+Expanded institutional/regulatory/strategy-design implications
+& R2 Comment 4
+& Section~10 \\[6pt]
+
+Data construction clarified: adjusted prices, no missing data,
+ETF listing dates
+& R2 Comment 3
+& Section~2 \\[6pt]
+
+Future research expanded to include stocks, commodities, forex
+& R1 Comment 2
+& Section~10 \\[6pt]
+
+Table~11 caption updated: ``7 profitable'' added
+& R1 Stylistic Comment 2
+& Table~11 caption \\[6pt]
+
+All 16 Markdown \texttt{**bold**} markers removed and replaced with
+proper \LaTeX{} formatting or restructured prose
+& R1 Stylistic Comment 3
+& Sections 5, 6, 7, 8 \\[6pt]
+
+Introduction paper-organization paragraph: sentence order corrected to
+match Table numbering; content descriptors added
+& R1 Stylistic Comment 1
+& Section~1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\bigskip
+\noindent
+We believe the revised manuscript is substantially stronger as a result
+of these additions, and we hope the reviewers will find the responses
+satisfactory.
+
+\bigskip
+\noindent\textit{The Authors}
+
+\end{document}
